@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Haryana Chess Association</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="../assets/home/logo_hca.png" alt="HCA Logo">
+                <span>HCA Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="news">
+                    <i class="fas fa-newspaper"></i> Latest News
+                </a>
+                <a href="#" class="nav-item" data-section="tournaments">
+                    <i class="fas fa-chess-king"></i> Tournaments
+                </a>
+                <a href="#" class="nav-item" data-section="results">
+                    <i class="fas fa-trophy"></i> Results & Certs
+                </a>
+                <a href="#" class="nav-item" data-section="albums">
+                    <i class="fas fa-folder"></i> Albums
+                </a>
+                <a href="#" class="nav-item" data-section="gallery">
+                    <i class="fas fa-images"></i> Gallery
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p>Welcome back, Admin</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Overview -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-newspaper"></i></div>
+                        <div class="stat-info">
+                            <h3 id="newsCount">0</h3>
+                            <p>News Items</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-chess-king"></i></div>
+                        <div class="stat-info">
+                            <h3 id="tournamentCount">0</h3>
+                            <p>Tournaments</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                        <div class="stat-info">
+                            <h3 id="resultsCount">0</h3>
+                            <p>Results</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-images"></i></div>
+                        <div class="stat-info">
+                            <h3 id="galleryCount">0</h3>
+                            <p>Gallery Images</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Management -->
+            <div id="news-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage News</h2>
+                    <button class="btn-add" onclick="showAddNewsModal()"><i class="fas fa-plus"></i> Add News</button>
+                </div>
+                <div class="table-container">
+                    <table id="newsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Title</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tournaments Management -->
+            <div id="tournaments-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Tournaments</h2>
+                    <button class="btn-add" onclick="showAddTournamentModal()"><i class="fas fa-plus"></i> Add
+                        Tournament</button>
+                </div>
+                <div class="table-container">
+                    <table id="tournamentsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Results Management -->
+            <div id="results-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Results</h2>
+                    <button class="btn-add" onclick="showAddResultModal()"><i class="fas fa-plus"></i> Add
+                        Result</button>
+                </div>
+                <div class="table-container">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="section-header" style="margin-top: 30px;">
+                    <h2>Manage Certificates</h2>
+                    <button class="btn-add" onclick="showAddCertificateModal()"><i class="fas fa-plus"></i> Add
+                        Certificate</button>
+                </div>
+                <div class="table-container">
+                    <table id="certificatesTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Album Management -->
+            <div id="albums-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Albums</h2>
+                    <button class="btn-add" onclick="showCreateAlbumModal()"><i class="fas fa-plus"></i> Create
+                        Album</button>
+                </div>
+                <div class="table-container">
+                    <table id="albumsTable">
+                        <thead>
+                            <tr>
+                                <th>Album Name</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Gallery Management -->
+            <div id="gallery-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Gallery</h2>
+                    <button class="btn-add" onclick="showAddGalleryModal()"><i class="fas fa-plus"></i> Add
+                        Image</button>
+                </div>
+                <div class="gallery-grid-admin" id="galleryGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- 1. Add News Modal -->
+    <div id="addNewsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Latest News</h2>
+            <form id="addNewsForm">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="newsTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="newsDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Link (Optional)</label>
+                    <input type="text" id="newsLink" placeholder="#">
+                </div>
+                <button type="submit" class="btn-submit">Add News</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Add Tournament Modal -->
+    <div id="addTournamentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Tournament</h2>
+            <form id="addTournamentForm">
+                <div class="form-group">
+                    <label>Tournament Name</label>
+                    <input type="text" id="tournName" required>
+                </div>
+                <div class="form-group">
+                    <label>Start Date</label>
+                    <input type="date" id="tournStartDate" required>
+                </div>
+                <div class="form-group">
+                    <label>End Date</label>
+                    <input type="date" id="tournEndDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="tournLocation" required>
+                </div>
+                <div class="form-group">
+                    <label>Link (PDF/Form)</label>
+                    <input type="text" id="tournLink" placeholder="#">
+                </div>
+                <button type="submit" class="btn-submit">Add Tournament</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Add Result Modal -->
+    <div id="addResultModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Result</h2>
+            <form id="addResultForm">
+                <div class="form-group">
+                    <label>Result Name</label>
+                    <input type="text" id="resultName" required>
+                </div>
+                <div class="form-group">
+                    <label>Link (Google Sheet/PDF)</label>
+                    <input type="text" id="resultLink" required>
+                </div>
+                <button type="submit" class="btn-submit">Add Result</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Add Certificate Modal -->
+    <div id="addCertificateModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Certificate</h2>
+            <form id="addCertificateForm">
+                <div class="form-group">
+                    <label>Certificate Name</label>
+                    <input type="text" id="certName" required>
+                </div>
+                <div class="form-group">
+                    <label>Link (Drive Folder)</label>
+                    <input type="text" id="certLink" required>
+                </div>
+                <button type="submit" class="btn-submit">Add Certificate</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. Add Gallery Modal -->
+    <div id="addGalleryModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Gallery Image</h2>
+            <form id="addGalleryForm">
+                <div class="form-group">
+                    <label>Select Image</label>
+                    <input type="file" id="galleryImage" accept="image/*" required>
+                </div>
+                <div class="form-group">
+                    <label>Caption</label>
+                    <input type="text" id="galleryCaption" placeholder="Event Name / Description">
+                </div>
+                <!-- Album Selection -->
+                <div class="form-group">
+                    <label>Album</label>
+                    <select id="galleryAlbumSelect">
+                        <option value="default">General Gallery</option>
+                        <!-- Populated by JS -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="gallerySpecialEvent"> Special Event (Prominent Text)
+                    </label>
+                </div>
+                <div id="uploadProgress" style="display:none; margin-top:10px;">
+                    <div style="background:#ddd; height:10px; border-radius:5px;">
+                        <div id="progressBar" style="background:#4CAF50; height:100%; width:0%; border-radius:5px;">
+                        </div>
+                    </div>
+                    <p id="progressText" style="font-size:12px; text-align:center;">Uploading...</p>
+                </div>
+                <button type="submit" class="btn-submit">Upload</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. Create Album Modal -->
+    <div id="createAlbumModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Album</h2>
+            <form id="createAlbumForm">
+                <div class="form-group">
+                    <label>Album Name</label>
+                    <input type="text" id="albumName" required>
+                </div>
+                <button type="submit" class="btn-submit">Create Album</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Modals (Generic Structure, populated by JS) -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="editModalTitle">Edit Item</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <input type="hidden" id="editCollection">
+                <div id="editFields"></div>
+                <button type="submit" class="btn-submit">Update</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>
