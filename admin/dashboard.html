@@ -381,4 +381,217 @@
     <script type="module" src="js/dashboard.js"></script>
 </body>
 
+=======
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Haryana Chess Association</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="../assets/home/logo_hca.png" alt="HCA Logo">
+                <span>HCA Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-section="news">
+                    <i class="fas fa-newspaper"></i> Latest News
+                </a>
+                <a href="#" class="nav-item" data-section="tournaments">
+                    <i class="fas fa-chess-king"></i> Tournaments
+                </a>
+                <a href="#" class="nav-item" data-section="results">
+                    <i class="fas fa-trophy"></i> Results & Certs
+                </a>
+                <a href="#" class="nav-item" data-section="gallery">
+                    <i class="fas fa-images"></i> Gallery
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <div class="page-title">
+                    <h1 id="pageTitle">Dashboard</h1>
+                    <p id="pageSubtitle">Welcome back, Admin</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Overview -->
+            <div id="dashboard-section" class="content-section active">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <div class="card-icon bg-blue">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="newsCount">0</h3>
+                            <p>News Articles</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-green">
+                            <i class="fas fa-chess"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="tournamentCount">0</h3>
+                            <p>Active Tournaments</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-purple">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="resultsCount">0</h3>
+                            <p>Results Published</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon bg-orange">
+                            <i class="fas fa-image"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3 id="galleryCount">0</h3>
+                            <p>Gallery Images</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Management -->
+            <div id="news-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage News</h2>
+                    <button class="btn-add" onclick="showAddNewsModal()"><i class="fas fa-plus"></i> Add News</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="newsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Title</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tournament Management -->
+            <div id="tournaments-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Tournaments</h2>
+                    <button class="btn-add" onclick="showAddTournamentModal()"><i class="fas fa-plus"></i> Add
+                        Tournament</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table" id="tournamentsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Name</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Results & Certificates Management -->
+            <div id="results-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Results & Certificates</h2>
+                    <div>
+                        <button class="btn-add" onclick="showAddResultModal()"><i class="fas fa-plus"></i> Add
+                            Result</button>
+                        <button class="btn-add" onclick="showAddCertificateModal()"
+                            style="margin-left: 10px; background: #1976d2;"><i class="fas fa-plus"></i> Add
+                            Certificate</button>
+                    </div>
+                </div>
+
+                <h3>Results</h3>
+                <div class="table-responsive" style="margin-bottom: 30px;">
+                    <table class="data-table" id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Tournament Name</th>
+                                <th>Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Certificates</h3>
+                <div class="table-responsive">
+                    <table class="data-table" id="certificatesTable">
+                        <thead>
+                            <tr>
+                                <th>Tournament Name</th>
+                                <th>Link</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Gallery Management -->
+            <div id="gallery-section" class="content-section">
+                <div class="section-header">
+                    <h2>Manage Gallery</h2>
+                    <button class="btn-add" onclick="showAddGalleryModal()"><i class="fas fa-plus"></i> Add
+                        Image</button>
+                </div>
+                <div class="gallery-grid-admin" id="galleryGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modals will be injected here by JS -->
+    <div id="modalContainer"></div>
+
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+>>>>>>> c06c6bb68f33e98843e42c7fa4c03b3ca5af3463
+
 </html>

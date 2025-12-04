@@ -1,6 +1,8 @@
+
+// Import Firebase functions
 import { auth, db } from './firebase-config.js';
 import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-import { collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+import { collection, addDoc, getDocs, deleteDoc, doc, updateDoc, query, orderBy, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 // Auth Check
 onAuthStateChanged(auth, (user) => {
@@ -39,7 +41,7 @@ navItems.forEach(item => {
         // Show Section
         sections.forEach(section => {
             section.classList.remove('active');
-            if (section.id === `${targetId}-section`) {
+            if (section.id === `${targetId} -section`) {
                 section.classList.add('active');
             }
         });
@@ -226,7 +228,7 @@ if (galleryForm) {
             reader.onload = async function () {
                 const base64Content = reader.result.split(',')[1];
                 const fileName = Date.now() + '_' + file.name.replace(/\s+/g, '_'); // Clean filename
-                const filePath = `assets/gallery/${fileName}`;
+                const filePath = `assets / gallery / ${fileName} `;
 
                 // 2. Upload to GitHub
                 const githubRepo = "haryanachessassociation/hcawithadmintry";
